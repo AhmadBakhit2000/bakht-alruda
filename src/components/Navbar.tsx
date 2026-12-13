@@ -26,6 +26,12 @@ export default function Navbar({ locale }: { locale: Locale }) {
   ));
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-page">
+      <div className="bg-accent px-4 py-1.5 text-center text-xs font-bold text-white">
+        {locale === "ar"
+          ? "مبادرة تطوعية مقترحة لتطوير البوابة الإلكترونية لجامعة بخت الرضا — تصميم وتطوير: أحمد بخيت"
+          : "Proposed Voluntary Initiative for University of Bakht Alruda Portal — Designed & Developed by: Ahmad Bakhit"}
+        </div>
+
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4">
         <Link href={`/${locale}`} className="me-auto flex items-center gap-2.5 font-bold text-accent">
           <img
