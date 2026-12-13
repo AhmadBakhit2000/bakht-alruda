@@ -20,7 +20,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
       <img
         src="/image/hero-campus.webp"
         alt={isAr ? "الحرم الجامعي لجامعة بخت الرضا" : "University of Bakht Alruda Campus"}
-        className="absolute inset-0 h-full w-full object-cover opacity-35 dark:opacity-25"
+        className="absolute inset-0 h-full w-full object-cover opacity-80 dark:opacity-25"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-page via-page/60 to-transparent" />
 
