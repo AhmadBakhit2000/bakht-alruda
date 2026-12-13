@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{--page:#fff;--soft:#F8FAFC;--ink:#0f172a;--line:#e2e8f0;--accent:#065F46;color-scheme:light}
+.dark{--page:#09090B;--soft:#131316;--ink:#f4f4f5;--line:#27272a;--accent:#34d399;color-scheme:dark}
+html:lang(en) body{font-family:var(--font-en),system-ui,sans-serif}
+html{scroll-behavior:smooth}
+section{scroll-margin-top:5rem}
+:focus-visible{outline:3px solid #D97706;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
