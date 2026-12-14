@@ -6,7 +6,13 @@ import { faculties, university, type Locale } from "@/data/universityData";
 import { admission, degreeNames, details } from "@/data/facultyDetails";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
-export const generateStaticParams = () => faculties.map((f) => ({ slug: f.id }));
+
+export function generateStaticParams() {
+  const locales: Locale[] = ["ar", "en"];
+  return locales.flatMap((locale) =>
+    faculties.map((f) => ({ locale, slug: f.id }))
+  );
+}
 
 // ربط كل كلية بالصورة المناسبة لها من مجلد public/image
 const facultyImages: Record<string, string> = {
@@ -33,10 +39,17 @@ async function load(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { l, f, d } = await load(params);
+  const bannerImg = facultyImages[f.id] || "/image/faculties-banner.webp";
+
   return {
     title: `${f.name[l]} | ${university.name[l]}`,
     description: d.about[l],
     alternates: { languages: { ar: `/ar/faculties/${f.id}`, en: `/en/faculties/${f.id}` } },
+    openGraph: {
+      title: `${f.name[l]} | ${university.name[l]}`,
+      description: d.about[l],
+      images: [{ url: bannerImg }],
+    },
   };
 }
 
@@ -58,7 +71,10 @@ export default async function Page({ params }: Props) {
             className="absolute inset-0 h-full w-full object-cover opacity-25"
           />
           <div className="relative mx-auto max-w-4xl px-4">
-            <Link href={`/${l}/faculties`} className="inline-flex items-center gap-1 underline hover:text-gold transition-colors">
+            <Link
+              href={`/${l}/faculties`}
+              className="inline-flex items-center gap-1 underline transition-colors hover:text-gold"
+            >
               {ar ? "← كل الكليات" : "← All faculties"}
             </Link>
             <h1 className="mt-4 text-4xl font-bold leading-snug">{f.name[l]}</h1>
@@ -72,7 +88,7 @@ export default async function Page({ params }: Props) {
             <img
               src={bannerImg}
               alt={f.name[l]}
-              className="h-64 md:h-80 w-full object-cover"
+              className="h-64 w-full object-cover md:h-80"
             />
           </div>
 
@@ -113,7 +129,6 @@ export default async function Page({ params }: Props) {
           </section>
         </div>
       </main>
-      
     </>
   );
 }

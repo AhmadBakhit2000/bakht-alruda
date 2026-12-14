@@ -30,6 +30,7 @@ type Props = {
 export async function generateMetadata({ params }: Props) {
   const l = (await params).locale as Locale;
   return {
+    metadataBase: new URL("https://uofb.edu.sd"),
     title: university.name[l],
     description: university.about[l],
     icons: {

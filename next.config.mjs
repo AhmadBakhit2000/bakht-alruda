@@ -1,1 +1,9 @@
-export default { async redirects() { return [{ source: "/", destination: "/ar", permanent: false }]; } };
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  output: "export",
+  images: {
+    unoptimized: true,
+  },
+};
+
+export default nextConfig;

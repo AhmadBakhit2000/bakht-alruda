@@ -7,7 +7,6 @@ import {
   Phone,
   Globe,
   ArrowUpRight,
-  GraduationCap,
 } from "lucide-react";
 import { university, type Locale } from "@/data/universityData";
 

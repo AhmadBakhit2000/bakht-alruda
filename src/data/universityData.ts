@@ -10,12 +10,21 @@ export const university = {
 };
 
 export const nav = [
-  { label: t("الجامعة", "University"), items: [
-    { label: t("نبذة وأرقام", "About and figures"), href: "#stats" },
-    { label: t("الأخبار", "News"), href: "#news" } ] },
-  { label: t("الأكاديميا", "Academics"), items: [
-    { label: t("الكليات", "Faculties"), href: "/faculties" },
-    { label: t("خدمات الطلاب", "Student services"), href: "#services" } ] },
+  {
+    label: t("الجامعة", "University"),
+    items: [
+      { label: t("نبذة وأرقام", "About and figures"), href: "#stats" },
+      { label: t("العمادات والإدارات", "Deanships & Administrations"), href: "/administration" },
+      { label: t("الأخبار", "News"), href: "#news" },
+    ],
+  },
+  {
+    label: t("الأكاديميا", "Academics"),
+    items: [
+      { label: t("الكليات", "Faculties"), href: "/faculties" },
+      { label: t("خدمات الطلاب", "Student services"), href: "#services" },
+    ],
+  },
 ];
 
 export type Category = "science" | "health" | "humanities";
@@ -118,6 +127,7 @@ export const faculties: { id: string; category: Category; name: L; departments: 
       t("الدراسات الإسلامية", "Islamic Studies"),
       t("الجغرافيا", "Geography"),
       t("التاريخ", "History"),
+      t("المكتبات والمعلومات", "Library and Information Science"),
     ],
   },
   {
