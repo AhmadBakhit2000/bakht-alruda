@@ -32,7 +32,15 @@ export function HeroSection({ locale }: { locale: Locale }) {
           <h1 className="text-3xl font-extrabold leading-tight sm:text-4xl md:text-6xl">
             {isAr ? "جامعة بخت الرضا" : "University of Bakht Alruda"}
           </h1>
-          <p className="mt-4 max-w-xl text-base font-medium leading-8 text-muted">
+
+          {/* الشعار اللفظي الرسمي للجامعة */}
+          <p className="mt-3 border-s-4 border-gold ps-3 text-lg font-bold text-gold sm:text-xl md:text-2xl">
+            {isAr
+              ? "«من هنا ينطلق النور... علوماً وفنوناً وعقيدة»"
+              : "“From here the light shines forth... in sciences, arts, and faith”"}
+          </p>
+
+          <p className="mt-3 max-w-xl text-base font-medium leading-8 text-muted">
             {isAr
               ? "من معهد التربية 1934 إلى جامعة تخدم السودان"
               : "From the 1934 Institute of Education to a university serving Sudan"}

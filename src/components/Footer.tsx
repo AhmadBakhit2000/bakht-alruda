@@ -18,37 +18,45 @@ export function Footer({ locale }: { locale: Locale }) {
     {
       label: isAr ? "دليل الكليات" : "Faculties Directory",
       href: `/${locale}/faculties`,
+      external: false,
     },
     {
       label: isAr ? "عن الجامعة" : "About University",
       href: `/${locale}#stats`,
+      external: false,
     },
     {
       label: isAr ? "الأخبار والإعلانات" : "News & Announcements",
       href: `/${locale}#news`,
+      external: false,
     },
     {
-      label: isAr ? "الخدمات الطلابية" : "Student Services",
-      href: `/${locale}#services`,
+      label: isAr ? "بوابة الأساتذة والموظفين" : "Staff Portal",
+      href: "https://uofb.edu.sd",
+      external: true,
     },
   ];
 
   const academicLinks = [
     {
-      label: isAr ? "بوابة التعليم الإلكتروني" : "E-Learning Portal",
-      href: `/${locale}#services`,
+      label: isAr ? "بوابة التعليم الإلكتروني (Moodle)" : "E-Learning Portal (Moodle)",
+      href: "https://uofb.edu.sd",
+      external: true,
     },
     {
       label: isAr ? "الاستعلام عن النتائج" : "Exam Results",
-      href: `/${locale}#services`,
+      href: "https://uofb.edu.sd",
+      external: true,
     },
     {
-      label: isAr ? "التقويم الأكاديمي" : "Academic Calendar",
-      href: `/${locale}#services`,
+      label: isAr ? "المجلات العلمية للجامعة" : "Scientific Journals",
+      href: "https://uofb.edu.sd",
+      external: true,
     },
     {
-      label: isAr ? "شروط القبول والتقديم" : "Admissions Guide",
-      href: `/${locale}/faculties`,
+      label: isAr ? "التسجيل الجامعي والقبول" : "University Registration",
+      href: "https://uofb.edu.sd",
+      external: true,
     },
   ];
 
@@ -77,6 +85,14 @@ export function Footer({ locale }: { locale: Locale }) {
                 </span>
               </div>
             </div>
+
+            {/* الشعار اللفظي الرسمي */}
+            <p className="text-xs font-bold text-emerald-800 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-lg px-3 py-2">
+              {isAr
+                ? "«من هنا ينطلق النور... علوماً وفنوناً وعقيدة»"
+                : "“From here the light shines forth... in sciences, arts, and faith”"}
+            </p>
+
             <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               {university.about[locale]}
             </p>
@@ -93,33 +109,47 @@ export function Footer({ locale }: { locale: Locale }) {
             <ul className="space-y-2.5 text-sm">
               {quickLinks.map((link, idx) => (
                 <li key={idx}>
-                  <Link
-                    href={link.href}
-                    className="hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors inline-flex items-center gap-1 group"
-                  >
-                    <span>{link.label}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-y-0.5 group-hover:opacity-100 transition-all" />
-                  </Link>
+                  {link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors inline-flex items-center gap-1 group"
+                    >
+                      <span>{link.label}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-all" />
+                    </a>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className="hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors inline-flex items-center gap-1 group"
+                    >
+                      <span>{link.label}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-y-0.5 group-hover:opacity-100 transition-all" />
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* العمود الثالث: الخدمات الأكاديمية */}
+          {/* العمود الثالث: الخدمات الأكاديمية والأنظمة */}
           <div>
             <h4 className="font-bold text-slate-900 dark:text-white mb-4 text-sm uppercase tracking-wider">
-              {isAr ? "الخدمات الأكاديمية" : "Academic Services"}
+              {isAr ? "الأنظمة والخدمات" : "Portals & Services"}
             </h4>
             <ul className="space-y-2.5 text-sm">
               {academicLinks.map((link, idx) => (
                 <li key={idx}>
-                  <Link
+                  <a
                     href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors inline-flex items-center gap-1 group"
                   >
                     <span>{link.label}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-y-0.5 group-hover:opacity-100 transition-all" />
-                  </Link>
+                    <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-all" />
+                  </a>
                 </li>
               ))}
             </ul>
@@ -159,7 +189,12 @@ export function Footer({ locale }: { locale: Locale }) {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
-                <span dir="ltr">+249 (0) 531 822 100</span>
+                <div className="flex flex-col">
+                  <span dir="ltr">+249 (0) 531 822 100</span>
+                  <span className="text-[11px] text-amber-600 dark:text-amber-400">
+                    {isAr ? "(رقم تجريبي للعرض)" : "(Demo contact number)"}
+                  </span>
+                </div>
               </li>
             </ul>
           </div>
