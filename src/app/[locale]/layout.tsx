@@ -30,7 +30,7 @@ type Props = {
 export async function generateMetadata({ params }: Props) {
   const l = (await params).locale as Locale;
   return {
-    metadataBase: new URL("https://vercel.app"),
+    metadataBase: new URL("https://bakht-alruda.vercel.app"),
     description: university.about[l],
     icons: {
       icon: "/image/logo.webp",
